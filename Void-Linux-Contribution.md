@@ -45,9 +45,9 @@ git diff --stat 0.35.0 0.36.0 -- src/
 git log --oneline 0.35.0..0.36.0
 ```
 11. Commit
-  - xbump <pkgname>
+  - `xbump <pkgname>`
 12. Push
-  - git push -u origin <pkgname>-update
+  - `git push -u origin <pkgname>-update`
 13. Create PR on GitHub
   - Don't forget to comment
   - PR name example `<pkgname>: update to <version>`
