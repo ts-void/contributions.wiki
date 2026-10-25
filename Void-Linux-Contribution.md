@@ -13,7 +13,7 @@
 ```
 git remote add upstream https://github.com/void-linux/void-packages.git
 git fetch upstream master --depth 1
-git checkout -b <paket>-update upstream/master
+git checkout -b <paket>-update
 ```
 
 4. Check for Updates
