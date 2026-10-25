@@ -49,3 +49,4 @@ git log --oneline 0.35.0..0.36.0
   - git push -u origin <package>-update
 13. Create PR on GitHub
   - Don't forget to comment
+  - PR name example `<pkgname>: update to <version>`
