@@ -1,60 +1,51 @@
-## void-packages: Package Update (general)
+# Contribution - Step by Step
 
-### One-time setup
-- [ ] Fork and clone void-packages
-- [ ] Add the `upstream` remote
-- [ ] `./xbps-src binary-bootstrap`
-- [ ] Install `xtools` (`xbump`, `xgensum`, `xlint`, `xi`, `xlocate`)
-- [ ] Set `git config user.name` and `user.email` (email matches GitHub)
-- [ ] SSH key added to GitHub
-- [ ] Read `CONTRIBUTING.md` and Void's global contributing policy
+## Preparation
 
-### Find update candidates
-- [ ] `./xbps-src update-check <pkg>`
-- [ ] Check open and closed PRs (`is:pr <pkg>`)
-- [ ] Upstream: official release tag, changelog, breaking changes
-- [ ] Check file changes between tags (`git diff --name-status -M <old> <new>`)
-- [ ] Read the template: `maintainer`, `distfiles`, `do_install`, patches, `post_patch`
+### Fork and Clone
 
-### Branch
-- [ ] `git fetch upstream`
-- [ ] New branch from `upstream/master`, never from your fork's `master`
-- [ ] One branch per package
+1. Fork the Repo [void-packages](https://github.com/void-linux/void-packages)
+2. Clone the Repo
+  - Use `--depth 1` to save time and disk space
+  - Clone the master only
+3. Set Upstream and Checkout
 
-### Edit the template
-- [ ] Set `version=`
-- [ ] Reset `revision=` (to 1 or remove it)
-- [ ] Regenerate `checksum=` (`xbump` or `xgensum -i <pkg>`)
-- [ ] Adjust the template if needed (files, dependencies, patches)
-- [ ] Leave `maintainer=` unchanged
-- [ ] On soname change: `common/shlibs` and revbumps of dependent packages
+```
+git remote add upstream https://github.com/void-linux/void-packages.git
+git fetch upstream master --depth 1
+git checkout -b <paket>-update upstream/master
+```
 
-### Build and test
-- [ ] `./xbps-src -Q pkg <pkg>` (native, with tests)
-- [ ] Optional: cross-build (`./xbps-src -a <arch> pkg <pkg>`)
-- [ ] `xlint srcpkgs/<pkg>/template`
-- [ ] Check package contents (`xbps-query --repository=<repo> -f <pkg>`)
-- [ ] Install the package (`xi -R <repo> <pkg>`)
-- [ ] Runtime test: actually run the software
-
-### Commit
-- [ ] One commit per package
-- [ ] Message: `<pkg>: update to <version>.`
-- [ ] Check author and email (`git log -1 --format='%an <%ae>'`)
-- [ ] `git status` clean
-
-### Pull request
-- [ ] Push the branch
-- [ ] Open PR against `void-linux/void-packages` `master`
-- [ ] Fill in the form: tested, architecture and libc, mark cross-builds
-- [ ] Wait for CI and check failures
-
-### Review
-- [ ] Apply changes with `git add`, `git commit --amend`, `git push -f`
-- [ ] Do not close and reopen the PR
-- [ ] For longer work: draft or `[WIP]` in the title
-
-### Special cases
-- [ ] Orphaned package (`orphan@voidlinux.org`): mention adoption in the commit (`update to X, adopt.`)
-- [ ] Package that may collide with files from other packages: compare file lists, use `xlocate`
-- [ ] Very long builds: `[ci skip]` and test several architectures locally
+4. Check for Updates
+```
+./xbps-src update-check <pkgname>  
+```
+5. Modify Template
+6. Generate Checksum
+7. Build and Test
+```
+./xbps-src pkg <pkgname>
+./xbps-src -Q pkg <pkgname>
+./xbps-src -a armv6l pkg <pkgname>
+```
+8. Install local pkg and Test on System
+  - `xi -S <pkgname>`
+  - `xbps-query -p pkgver zsh-completions`
+  - Functional Tests
+9. Lint
+```
+xlint <pkgname>
+```
+10. Check Changes in PKG Repository
+```example
+git clone https://github.com/zsh-users/zsh-completions.git /tmp/zsh-completions
+cd /tmp/zsh-completions
+git diff --stat 0.35.0 0.36.0 -- src/
+git log --oneline 0.35.0..0.36.0
+```
+11. Commit
+  - xbump <pkgname>
+12. Push
+  - git push -u origin <package>-update
+13. Create PR on GitHub
+  - Don't forget to comment
