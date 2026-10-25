@@ -37,7 +37,8 @@ git checkout -b <paket>-update
 xlint <pkgname>
 ```
 10. Check Changes in PKG Repository
-```example
+Example:
+```
 git clone https://github.com/zsh-users/zsh-completions.git /tmp/zsh-completions
 cd /tmp/zsh-completions
 git diff --stat 0.35.0 0.36.0 -- src/
