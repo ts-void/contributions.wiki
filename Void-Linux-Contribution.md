@@ -2,6 +2,13 @@
 
 ## Preparation
 
+### Install
+
+0. Build Environment
+```
+./xbps-src binary-bootstrap
+```
+
 ### Fork and Clone
 
 1. Fork the Repo [void-packages](https://github.com/void-linux/void-packages)
