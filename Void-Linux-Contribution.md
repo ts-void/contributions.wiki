@@ -21,7 +21,10 @@ git checkout -b <paket>-update
 ./xbps-src update-check <pkgname>  
 ```
 5. Modify Template
+- set version
+- reset revision to 1
 6. Generate Checksum
+`xgensum -f -i <pkgname>`
 7. Build and Test
 ```
 ./xbps-src pkg <pkgname>
