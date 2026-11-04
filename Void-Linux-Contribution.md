@@ -56,3 +56,7 @@
 14. Create PR on GitHub
     - Don't forget to comment
     - PR name example: <pkgname>: update to <version>
+
+15. Tools
+    - [xtools](https://github.com/leahneukirchen/xtools)
+    - [void-package-update-helper](https://github.com/ts-void/void-package-update-helper)
